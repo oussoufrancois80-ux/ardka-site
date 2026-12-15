@@ -162,5 +162,8 @@ app.post('/api/admin/announcements', auth, adminOnly, (req,res)=>{
   res.json({id:r.lastInsertRowid});
 });
 app.delete('/api/admin/announcements/:id', auth, adminOnly, (req,res)=>{ db.prepare('DELETE FROM announcements WHERE id=?').run(req.params.id); res.json({ok:true}); });
+// Toute route /api inconnue ou en erreur doit renvoyer du JSON, jamais la page HTML
+app.use('/api', (req,res)=> res.status(404).json({error:'Route API introuvable : '+req.method+' '+req.originalUrl}));
+app.use((err,req,res,next)=>{ console.error(err); if(req.path.startsWith('/api')) return res.status(500).json({error:'Erreur serveur : '+(err.message||'inconnue')}); next(err); });
 app.get('*', (req,res)=> res.sendFile(path.join(__dirname,'public','index.html')));
 app.listen(PORT, ()=> console.log('ARDKA en ligne sur http://localhost:'+PORT));
