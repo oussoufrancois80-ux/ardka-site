@@ -1,7 +1,7 @@
-ARDKA - VERSION MISE EN LIGNE (avec Adhesion admin + Cotisation exceptionnelle)
-1. Sur GitHub, depot ardka-site : supprimez l'ancien server.js / public si besoin, puis uploadez TOUT le contenu de ce zip (server.js, package.json, public/, .gitignore).
-2. Sur Railway : le redeploiement est automatique. Attendez ACTIF / Deployement reussi.
-3. Variables Railway (Variables) : JWT_SECRET=une-phrase-longue-au-hasard | ADMIN_LOGIN=admin | ADMIN_PASSWORD=changez-ce-mot-de-passe | PORT=3000
-4. Test en navigation privee : ardka-site-production.up.railway.app
-Comptes demo : admin / ardka2026 (ou vos variables) | membre test : 0700000000 / test1234
-Fonctionnalites : inscription membre (telephone+mot de passe), declaration cotisation 1000 F, validation admin, ADHESION (admin uniquement : montant libre + mois + annee), COTISATION EXCEPTIONNELLE (colonne dediee : montant + motif, admin saisit, membre voit en lecture).
+ARDKA - VERSION MISE EN LIGNE V3
+Onglets : Accueil, Objectifs, Activites, Bureau, Annonces & Evenements, Espace Membre, Administration + bouton Creer un compte.
+Fonctionnalites : formulaires qui se reinitialisent apres validation, admin modifie/supprime un membre, interface mobile, adhesion (admin), cotisation exceptionnelle (colonne dediee).
+1. GitHub depot ardka-site : uploadez TOUT le contenu (remplacez server.js, package.json, public/index.html).
+2. Railway : attendez ACTIF / Deployement reussi.
+3. Variables : JWT_SECRET, ADMIN_LOGIN, ADMIN_PASSWORD, PORT.
+Comptes demo : admin / ardka2026 | membre 0700000000 / test1234
