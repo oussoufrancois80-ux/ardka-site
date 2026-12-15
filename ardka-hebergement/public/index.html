@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARDKA — Dadié-Kouassikro</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#fdf8f0;color:#222}header{background:#0b6b3a;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}header b{font-size:22px}header span{color:#ffcf3f}nav button{background:#fff;border:0;padding:9px 14px;border-radius:20px;cursor:pointer;margin:3px;font-weight:700}.wrap{max-width:1000px;margin:auto;padding:20px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;margin:6px 0}button.primary{background:#0b6b3a;color:#fff;border:0;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:700}button.orange{background:#e67e00;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}button.danger{background:#c0392b;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}table{width:100%;border-collapse:collapse}th,td{padding:9px;border-bottom:1px solid #eee;text-align:left;font-size:14px}.badge{padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}.paye{background:#d4edda}.att{background:#ffe8b3}.impaye{background:#f8d7da}.bar{height:12px;background:#eee;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:#0b6b3a}.hidden{display:none}.month{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee}
+</style></head><body>
+<header><div><b>ARDKA</b> <span>• Dadié-Kouassikro</span><div style="font-size:13px;opacity:.9">Association des Ressortissants de Dadié-Kouassikro — Solidarité • Entraide • Développement</div></div><nav><button onclick="show('home')">Accueil</button><button onclick="show('member')">Espace Membre</button><button onclick="show('admin')">Administration</button></nav></header>
+<div class="wrap">
+<div id="home">
+<div class="card"><h2>Bienvenue à ARDKA</h2><p>Notre association réunit les ressortissants de Dadié-Kouassikro autour de la solidarité, de l'entraide et du développement de notre village.</p><p><b>Cotisation : 1 000 F / mois — 12 000 F / an.</b> Chaque membre suit ses cotisations en temps réel dans son espace membre. Seul l'administrateur valide les paiements.</p><button class="primary" onclick="show('member')">Entrer dans mon espace membre</button></div>
+<div class="card"><h3>Annonces & Événements</h3><div id="annList">Chargement…</div></div>
+<div class="card"><h3>Objectifs</h3><ul><li>Entraide entre membres</li><li>Soutien aux familles et aux projets du village</li><li>Organisation d'événements et de réunions</li><li>Transparence totale des cotisations</li></ul></div>
+</div>
+
+<div id="member" class="hidden">
+<div class="card" id="memberAuth"><h2>Espace Membre — Connexion par téléphone</h2>
+<input id="mTel" placeholder="Numéro de téléphone ex : 0700000000"><input id="mPass" type="password" placeholder="Mot de passe"><button class="primary" onclick="loginMember()">Se connecter</button>
+<p><a href="#" onclick="toggleReg(event)">Créer un compte</a> • <a href="#" onclick="toggleForgot(event)">Mot de passe oublié ?</a></p>
+<div id="reg" class="hidden"><h3>Créer un compte</h3><input id="rNom" placeholder="Nom"><input id="rPrenoms" placeholder="Prénoms"><input id="rTel" placeholder="Téléphone"><input id="rEmail" placeholder="Email"><input id="rVillage" placeholder="Village / Quartier"><input id="rPass" type="password" placeholder="Mot de passe"><button class="primary" onclick="register()">Créer mon compte</button></div>
+<div id="forgot" class="hidden"><h3>Réinitialiser</h3><input id="fTel" placeholder="Téléphone"><input id="fPass" type="password" placeholder="Nouveau mot de passe"><button class="primary" onclick="forgot()">Réinitialiser</button></div>
+<p style="font-size:13px;color:#666">Compte test : 0700000000 / test1234</p><p id="mMsg"></p></div>
+<div id="memberDash" class="hidden"><div class="card"><h2>Mes cotisations <button class="orange" onclick="logout()">Déconnexion</button></h2><p id="mInfo"></p><label>Année</label><select id="mYear" onchange="loadMy()"></select><div class="bar"><i id="mBar" style="width:0%"></i></div><p id="mTotals"></p><div id="mMonths"></div><h3>Mes reçus</h3><div id="mReceipts"></div></div></div>
+</div>
+
+<div id="admin" class="hidden">
+<div class="card" id="adminAuth"><h2>Administration — Login</h2><input id="aLogin" placeholder="Login" value="admin"><input id="aPass" type="password" placeholder="Mot de passe" value="ardka2026"><button class="primary" onclick="loginAdmin()">Se connecter</button><p id="aMsg"></p><p style="font-size:13px;color:#666">Par défaut : admin / ardka2026 — changez-le dans Paramètres admin.</p></div>
+<div id="adminDash" class="hidden">
+<div class="card"><h2>Tableau de bord Admin <button class="orange" onclick="logout()">Déconnexion</button></h2>
+<h3>Tableau récapitulatif par année</h3><div id="summary"></div>
+<h3>Validations en attente</h3><div id="pending"></div>
+<h3>Membres</h3><div id="members"></div>
+<h3>Annonces</h3><input id="anTitre" placeholder="Titre"><input id="anDate" type="date"><input id="anLieu" placeholder="Lieu"><textarea id="anDesc" placeholder="Description"></textarea><button class="primary" onclick="addAnn()">Ajouter une annonce</button>
+<h3>Paramètres admin</h3><input id="newALogin" placeholder="Nouveau login"><input id="newAPass" type="password" placeholder="Nouveau mot de passe"><button class="primary" onclick="changeAdmin()">Changer login / mot de passe</button>
+</div></div>
+</div>
+</div>
+<script>
+const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+let token=localStorage.getItem('ardka_token')||'', role=localStorage.getItem('ardka_role')||'';
+const YEARS=[2024,2025,2026,2027,2028,2029,2030];
+function show(id){['home','member','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id)); if(id==='home') loadAnn(); if(id==='member'&&token&&role==='membre'){document.getElementById('memberAuth').classList.add('hidden');document.getElementById('memberDash').classList.remove('hidden');loadMy();} if(id==='admin'&&token&&role==='admin'){document.getElementById('adminAuth').classList.add('hidden');document.getElementById('adminDash').classList.remove('hidden');loadAdmin();}}
+function toggleReg(e){e.preventDefault();document.getElementById('reg').classList.toggle('hidden')}
+function toggleForgot(e){e.preventDefault();document.getElementById('forgot').classList.toggle('hidden')}
+async function api(p,m,b){let r=await fetch(p,{method:m||'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:b?JSON.stringify(b):undefined});let t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw new Error('Le serveur a renvoyé une page au lieu de données (HTTP '+r.status+'). Rechargez la page et reconnectez-vous.')} if(!r.ok) throw new Error(j.error||('Erreur HTTP '+r.status)); return j;}
+async function loadAnn(){try{let a=await api('/api/announcements'); document.getElementById('annList').innerHTML=a.map(x=>`<div><b>${x.titre}</b> — ${x.date_event} • ${x.lieu}<br>${x.description||''}</div><hr>`).join('')||'Aucune annonce.'}catch(e){document.getElementById('annList').textContent='Erreur'}}
+async function register(){try{let j=await api('/api/auth/register','POST',{nom:rNom.value,prenoms:rPrenoms.value,telephone:rTel.value,email:rEmail.value,village:rVillage.value,password:rPass.value}); token=j.token;role='membre';localStorage.setItem('ardka_token',token);localStorage.setItem('ardka_role',role); show('member')}catch(e){mMsg.textContent=e.message}}
+async function loginMember(){try{let j=await api('/api/auth/login-member','POST',{telephone:mTel.value,password:mPass.value}); token=j.token;role='membre';localStorage.setItem('ardka_token',token);localStorage.setItem('ardka_role',role); show('member')}catch(e){mMsg.textContent=e.message}}
+async function forgot(){try{await api('/api/auth/forgot-member','POST',{telephone:fTel.value,newPassword:fPass.value}); alert('Mot de passe réinitialisé. Connectez-vous.')}catch(e){alert(e.message)}}
+async function loginAdmin(){try{let j=await api('/api/auth/login-admin','POST',{login:aLogin.value,password:aPass.value}); token=j.token;role='admin';localStorage.setItem('ardka_token',token);localStorage.setItem('ardka_role',role); show('admin')}catch(e){aMsg.textContent=e.message}}
+function logout(){token='';role='';localStorage.clear();location.reload()}
+async function loadMy(){
+  let me=await api('/api/me'); let pays=await api('/api/my-payments');
+  let sel=document.getElementById('mYear'); if(!sel.options.length) sel.innerHTML=YEARS.map(y=>`<option ${y===2026?'selected':''}>${y}</option>`).join('');
+  let y=+sel.value; document.getElementById('mInfo').textContent=`${me.prenoms} ${me.nom} • ${me.telephone} • ${me.village||''}`;
+  let paye=pays.filter(p=>p.annee===y&&p.statut==='paye'); let att=pays.filter(p=>p.annee===y&&p.statut==='en_attente');
+  document.getElementById('mTotals').innerHTML=`<b>Payé : ${paye.length*1000} F</b> • En attente : ${att.length*1000} F • Restant : ${(12-paye.length)*1000} F • ${paye.length}/12 mois`;
+  document.getElementById('mBar').style.width=(paye.length/12*100)+'%';
+  document.getElementById('mMonths').innerHTML=MOIS.map((m,i)=>{let p=pays.find(x=>x.annee===y&&x.mois===i+1); let cls=p?p.statut==='paye'?'paye':p.statut==='en_attente'?'att':'impaye':'impaye'; let label=p?p.statut==='paye'?'Payé':p.statut==='en_attente'?'En attente':'Refusé':'Impayé'; return `<div class="month"><span>${m} <span class="badge ${cls}">${label}</span></span><span>${!p?`<button class="primary" onclick="declarePay(${y},${i+1})">Déclarer un paiement</button>`:p.statut==='en_attente'?`<button class="danger" onclick="cancelMy(${p.id})">Annuler ma demande</button>`:''}</span></div>`}).join('');
+  document.getElementById('mReceipts').innerHTML=paye.map(p=>`<div>Reçu ${p.annee}-${String(p.mois).padStart(2,'0')} — ${MOIS[p.mois-1]} ${p.annee} — 1 000 F — ${p.moyen||''} ${p.reference||''} <button onclick="downloadReceipt('${me.prenoms} ${me.nom}',${p.annee},${p.mois},'${p.moyen||''}','${p.reference||''}')">Télécharger le reçu</button></div>`).join('')||'Aucun reçu validé.';
+}
+async function declarePay(y,m){let moyen=prompt('Moyen : Orange Money / MTN MoMo / Wave / Espèces','Wave'); if(moyen===null) return; let ref=prompt('Référence de transaction',''); if(ref===null) return; let date=prompt('Date (AAAA-MM-JJ)', new Date().toISOString().slice(0,10)); if(date===null) return; try{await api('/api/my-payments/declare','POST',{annee:y,mois:m,moyen:moyen,reference:ref,date_paiement:date}); loadMy()}catch(e){alert(e.message)}}
+async function cancelMy(id){if(!confirm('Annuler cette demande ?'))return; await api('/api/my-payments/'+id+'/cancel','POST'); loadMy()}
+function downloadReceipt(nom,annee,mois,moyen,ref){let txt=`REÇU ARDKA\nAssociation des Ressortissants de Dadié-Kouassikro\nMembre : ${nom}\nMois : ${MOIS[mois-1]} ${annee}\nMontant : 1000 F\nMoyen : ${moyen}\nRéférence : ${ref}\nStatut : Payé - Validé par l'administrateur\n`; let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'})); a.download=`recu-ardka-${annee}-${mois}.txt`; a.click()}
+async function loadAdmin(){
+  let sum=await api('/api/admin/summary'); let pend=await api('/api/admin/pending'); let mem=await api('/api/admin/members');
+  let total=sum.reduce((a,s)=>({attendu:a.attendu+s.attendu,collecte:a.collecte+s.collecte,restant:a.restant+s.restant}),{attendu:0,collecte:0,restant:0});
+  document.getElementById('summary').innerHTML=`<table><tr><th>Année</th><th>Membres</th><th>Attendu</th><th>Collecté</th><th>En attente</th><th>Restant</th><th>À jour</th><th>Taux</th></tr>${sum.map(s=>`<tr><td>${s.annee}</td><td>${s.nbMembres}</td><td>${s.attendu} F</td><td>${s.collecte} F</td><td>${s.enAttente} F</td><td>${s.restant} F</td><td>${s.aJour}</td><td>${s.taux}%</td></tr>`).join('')}<tr><th>Total</th><th></th><th>${total.attendu} F</th><th>${total.collecte} F</th><th></th><th>${total.restant} F</th><th></th><th></th></tr></table>`;
+  document.getElementById('pending').innerHTML=pend.map(p=>`<div>${p.prenoms} ${p.nom} • ${MOIS[p.mois-1]} ${p.annee} • 1000 F • ${p.moyen} ${p.reference} <button class="primary" onclick="adminAct(${p.id},'validate')">Valider</button> <button class="orange" onclick="adminAct(${p.id},'refuse')">Refuser</button> <button class="danger" onclick="adminAct(${p.id},'cancel')">Annuler</button></div>`).join('')||'Aucune demande en attente.';
+  document.getElementById('members').innerHTML=mem.map(m=>{let paye=m.payments.filter(p=>p.statut==='paye'); return `<div><b>${m.prenoms} ${m.nom}</b> • ${m.telephone} • ${m.village||''} • Payé total : ${paye.length*1000} F <button onclick="editMember(${m.id},'${m.nom}','${m.prenoms}','${m.telephone}','${m.email||''}','${m.village||''}')">Modifier</button> <button class="danger" onclick="delMember(${m.id})">Supprimer</button> <button class="primary" onclick="directPay(${m.id})">Valider un paiement direct</button></div>`}).join('');
+}
+async function adminAct(id,act){let motif=''; if(act==='refuse') motif=prompt('Motif de refus',''); await api('/api/admin/payments/'+id+'/'+act,'POST',{motif}); loadAdmin()}
+async function directPay(uid){let y=prompt('Année','2026'); let m=prompt('Mois (1-12)','1'); let moyen=prompt('Moyen','Wave'); let ref=prompt('Référence',''); let date=prompt('Date',new Date().toISOString().slice(0,10)); try{await api('/api/admin/payments/direct','POST',{user_id:uid,annee:+y,mois:+m,moyen,reference:ref,date_paiement:date}); loadAdmin()}catch(e){alert(e.message)}}
+async function editMember(id,nom,prenoms,tel,email,village){let nn=prompt('Nom',nom); let pp=prompt('Prénoms',prenoms); let tt=prompt('Téléphone',tel); let ee=prompt('Email',email); let vv=prompt('Village',village); let pw=prompt('Nouveau mot de passe (laisser vide pour garder)',''); try{await api('/api/admin/members/'+id,'PUT',{nom:nn,prenoms:pp,telephone:tt,email:ee,village:vv,password:pw||undefined}); loadAdmin()}catch(e){alert(e.message)}}
+async function delMember(id){if(!confirm('Supprimer ce membre et ses cotisations ?'))return; await api('/api/admin/members/'+id,'DELETE'); loadAdmin()}
+async function addAnn(){await api('/api/admin/announcements','POST',{titre:anTitre.value,date_event:anDate.value,lieu:anLieu.value,description:anDesc.value}); alert('Annonce ajoutée'); loadAdmin(); loadAnn()}
+async function changeAdmin(){await api('/api/auth/change-admin','POST',{login:newALogin.value||undefined,password:newAPass.value||undefined}); alert('Identifiants admin mis à jour. Reconnectez-vous.')}
+show('home'); loadAnn();
+</script></body></html>
