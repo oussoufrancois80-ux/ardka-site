@@ -1,4 +1,4 @@
-ARDKA - VERSION MISE EN LIGNE V3
+ARDKA - VERSION MISE EN LIGNE V4 - corrections : admin modifie ses acces + membre voit ses cotisations a jour (bouton Actualiser + auto-refresh 20s)
 Onglets : Accueil, Objectifs, Activites, Bureau, Annonces & Evenements, Espace Membre, Administration + bouton Creer un compte.
 Fonctionnalites : formulaires qui se reinitialisent apres validation, admin modifie/supprime un membre, interface mobile, adhesion (admin), cotisation exceptionnelle (colonne dediee).
 1. GitHub depot ardka-site : uploadez TOUT le contenu (remplacez server.js, package.json, public/index.html).
