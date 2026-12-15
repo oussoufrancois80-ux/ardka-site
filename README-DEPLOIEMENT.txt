@@ -1,4 +1,4 @@
-ARDKA - VERSION MISE EN LIGNE V5 - annees 2000 a 3000 partout (cotisation, adhesion, exceptionnelle) + dates bornees 2000-01-01 a 3000-12-31 - corrections : admin modifie ses acces + membre voit ses cotisations a jour (bouton Actualiser + auto-refresh 20s)
+ARDKA - VERSION MISE EN LIGNE V6 - admin peut MODIFIER une cotisation (annee, mois, montant, moyen, reference, date, statut) et la SUPPRIMER dans le tableau des cotisations - annees 2000 a 3000 partout (cotisation, adhesion, exceptionnelle) + dates bornees 2000-01-01 a 3000-12-31 - corrections : admin modifie ses acces + membre voit ses cotisations a jour (bouton Actualiser + auto-refresh 20s)
 Onglets : Accueil, Objectifs, Activites, Bureau, Annonces & Evenements, Espace Membre, Administration + bouton Creer un compte.
 Fonctionnalites : formulaires qui se reinitialisent apres validation, admin modifie/supprime un membre, interface mobile, adhesion (admin), cotisation exceptionnelle (colonne dediee).
 1. GitHub depot ardka-site : uploadez TOUT le contenu (remplacez server.js, package.json, public/index.html).
