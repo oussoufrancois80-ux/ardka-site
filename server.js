@@ -87,7 +87,7 @@ app.get('/api/my-payments', auth, (req,res)=>{
 });
 app.post('/api/my-payments/declare', auth, (req,res)=>{
   const {annee,mois,moyen,reference,date_paiement}=req.body||{};
-  const ex = db.prepare('SELECT * FROM payments WHERE user_id=? AND annee=? AND mois=? AND statut IN ('en_attente','paye')').get(req.user.id,annee,mois);
+  const ex = db.prepare('SELECT * FROM payments WHERE user_id=? AND annee=? AND mois=? AND statut IN (?,?)').get(req.user.id,annee,mois,'en_attente','paye');
   if(ex) return res.status(400).json({error:'Ce mois est déjà déclaré ou payé'});
   const r = db.prepare('INSERT INTO payments (user_id,annee,mois,moyen,reference,date_paiement,statut) VALUES (?,?,?,?,?,?,?)').run(req.user.id,annee,mois,moyen,reference,date_paiement,'en_attente');
   res.json({id:r.lastInsertRowid});
@@ -137,7 +137,7 @@ app.post('/api/admin/payments/direct', auth, adminOnly, (req,res)=>{
   const {user_id,annee,mois,moyen,reference,date_paiement}=req.body||{};
   const ex = db.prepare('SELECT * FROM payments WHERE user_id=? AND annee=? AND mois=? AND statut=?').get(user_id,annee,mois,'paye');
   if(ex) return res.status(400).json({error:'Déjà payé'});
-  db.prepare('DELETE FROM payments WHERE user_id=? AND annee=? AND mois=? AND statut IN ('en_attente','refuse')').run(user_id,annee,mois);
+  db.prepare('DELETE FROM payments WHERE user_id=? AND annee=? AND mois=? AND statut IN (?,?)').run(user_id,annee,mois,'en_attente','refuse');
   const r = db.prepare('INSERT INTO payments (user_id,annee,mois,moyen,reference,date_paiement,statut,validated_by) VALUES (?,?,?,?,?,?,?,?)').run(user_id,annee,mois,moyen,reference,date_paiement,'paye',req.user.id);
   res.json({id:r.lastInsertRowid});
 });
